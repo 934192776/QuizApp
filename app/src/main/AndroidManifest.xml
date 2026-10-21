@@ -25,12 +25,12 @@
             </intent-filter>
         </activity>
 
-        <!-- 已存在的 Activity -->
         <activity android:name=".MainActivity" />
         <activity android:name=".CreateTournamentActivity" />
         <activity android:name=".TournamentListActivity" />
         <activity android:name=".RegisterActivity" />
-        <!-- 注意：AdminDashboardActivity、PlayerDashboardActivity 还没创建，先不要注册 -->
+        <activity android:name=".AdminDashboardActivity" />
+        <activity android:name=".PlayerDashboardActivity" />
 
     </application>
 
