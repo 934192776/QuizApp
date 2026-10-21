@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,16 +13,25 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.QuizApp">
+
+        <!-- ✅ 启动页：LoginActivity -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 已存在的 Activity -->
+        <activity android:name=".MainActivity" />
+        <activity android:name=".CreateTournamentActivity" />
+        <activity android:name=".TournamentListActivity" />
+        <activity android:name=".RegisterActivity" />
+        <!-- 注意：AdminDashboardActivity、PlayerDashboardActivity 还没创建，先不要注册 -->
+
     </application>
 
 </manifest>
