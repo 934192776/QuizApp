@@ -139,22 +139,33 @@ public class PlayerDashboardActivity extends AppCompatActivity {
     }
 
     private void applyFilter() {
-        displayTournaments.clear();
-        displayStatuses.clear();
+        // 用临时列表，避免和 adapter 内部的 List 冲突
+        List<Tournament> filteredTournaments = new ArrayList<>();
+        List<String> filteredStatuses = new ArrayList<>();
 
         for (int i = 0; i < allTournaments.size(); i++) {
             String status = allStatuses.get(i);
             if (currentFilter.equals("All") || status.equals(currentFilter)) {
-                displayTournaments.add(allTournaments.get(i));
-                displayStatuses.add(status);
+                filteredTournaments.add(allTournaments.get(i));
+                filteredStatuses.add(status);
             }
         }
-        adapter.updateData(displayTournaments, displayStatuses);
 
-        if (displayTournaments.isEmpty()) {
+        // 同步更新 displayTournaments（保持和 adapter 引用一致）
+        displayTournaments.clear();
+        displayTournaments.addAll(filteredTournaments);
+        displayStatuses.clear();
+        displayStatuses.addAll(filteredStatuses);
+
+        adapter.notifyDataSetChanged();
+
+        if (filteredTournaments.isEmpty()) {
             Toast.makeText(this, "No tournaments in this category", Toast.LENGTH_SHORT).show();
         }
     }
+
+
+
 
     private void onTournamentClicked(Tournament tournament, String status) {
         if (!"ONGOING".equals(status)) {
