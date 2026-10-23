@@ -15,7 +15,37 @@
         android:textColor="#2196F3"
         android:padding="12dp"/>
 
-    <!-- 筛选按钮 -->
+    <!-- ====== 筛选按钮区域：第一行 ====== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp"
+        android:layout_marginBottom="4dp">
+
+        <Button
+            android:id="@+id/btnOngoing"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ongoing"
+            android:textSize="12sp"
+            android:maxLines="1"
+            android:backgroundTint="#4CAF50"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnUpcoming"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Upcoming"
+            android:textSize="12sp"
+            android:maxLines="1"
+            android:backgroundTint="#2196F3"/>
+    </LinearLayout>
+
+    <!-- ====== 筛选按钮区域：第二行 ====== -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -30,27 +60,8 @@
             android:layout_weight="1"
             android:text="All"
             android:textSize="12sp"
+            android:maxLines="1"
             android:backgroundTint="#607D8B"
-            android:layout_marginEnd="4dp"/>
-
-        <Button
-            android:id="@+id/btnOngoing"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Ongoing"
-            android:textSize="12sp"
-            android:backgroundTint="#4CAF50"
-            android:layout_marginEnd="4dp"/>
-
-        <Button
-            android:id="@+id/btnUpcoming"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Upcoming"
-            android:textSize="12sp"
-            android:backgroundTint="#2196F3"
             android:layout_marginEnd="4dp"/>
 
         <Button
@@ -60,6 +71,7 @@
             android:layout_weight="1"
             android:text="Past"
             android:textSize="12sp"
+            android:maxLines="1"
             android:backgroundTint="#9E9E9E"
             android:layout_marginEnd="4dp"/>
 
@@ -70,15 +82,18 @@
             android:layout_weight="1"
             android:text="Done"
             android:textSize="12sp"
+            android:maxLines="1"
             android:backgroundTint="#FF9800"/>
     </LinearLayout>
 
+    <!-- ====== 锦标赛列表 ====== -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTournaments"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"/>
 
+    <!-- ====== 退出登录按钮 ====== -->
     <Button
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
