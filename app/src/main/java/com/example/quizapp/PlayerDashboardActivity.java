@@ -83,7 +83,7 @@ public class PlayerDashboardActivity extends AppCompatActivity {
 
                 // 加载当前用户的参与记录
                 participationRef.child(currentUserId)
-                        .addListenerForSingleValueEvent(new ValueEventListener() {
+                        .addValueEventListener(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot partSnapshot) {
                                 for (DataSnapshot child : snapshot.getChildren()) {
@@ -174,7 +174,10 @@ public class PlayerDashboardActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
             return;
         }
-        // 下一步会实现进入答题页面
-        Toast.makeText(this, "Starting: " + tournament.getName(), Toast.LENGTH_SHORT).show();
+        // 跳转到答题页面，用 Gson 把对象转成 String 传过去
+        Intent intent = new Intent(PlayerDashboardActivity.this, QuizActivity.class);
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        intent.putExtra("tournament", gson.toJson(tournament));
+        startActivity(intent);
     }
 }
