@@ -12,8 +12,9 @@
         android:text="All Tournaments"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="#FF5722"
-        android:padding="12dp"/>
+        android:textColor="#4CAF50"
+        android:padding="12dp"
+        android:gravity="center"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTournaments"
