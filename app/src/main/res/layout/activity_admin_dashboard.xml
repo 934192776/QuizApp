@@ -36,6 +36,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Logout"
-        android:backgroundTint="#F44336"/>
+        android:backgroundTint="#F44336"
+        android:paddingLeft="82dp"
+        android:paddingRight="82dp"
+        />
 
 </LinearLayout>

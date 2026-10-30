@@ -100,6 +100,9 @@
         android:layout_height="wrap_content"
         android:text="Logout"
         android:backgroundTint="#F44336"
-        android:layout_marginTop="8dp"/>
+        android:layout_marginTop="8dp"
+        android:paddingLeft="82dp"
+        android:paddingRight="82dp"
+        />
 
 </LinearLayout>
